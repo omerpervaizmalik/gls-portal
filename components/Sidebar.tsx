@@ -18,7 +18,8 @@ import {
   Menu,
   X,
   User,
-  Database
+  Database,
+  Bot
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -116,6 +117,19 @@ export default function Sidebar() {
             {isStaffOrAdmin && (
               <div className="pt-6 mt-6 border-t border-slate-800/50">
                 <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Administration</p>
+                {isAdmin && (
+                  <Link
+                    href="/agents"
+                    onClick={() => window.innerWidth < 1024 && setIsOpen(false)}
+                    className="group flex items-center px-4 py-3 text-sm font-semibold rounded-xl bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 transition-all duration-200 border border-amber-500/20 mb-2"
+                  >
+                    <div className="w-8 flex items-center justify-center">
+                      <Bot className="h-5 w-5 text-amber-400" />
+                    </div>
+                    <span className="ml-2">AI Command Center</span>
+                    <ChevronRight className="ml-auto h-4 w-4 opacity-0 group-hover:opacity-100 transition-all" />
+                  </Link>
+                )}
                 <Link
                   href="/fams"
                   onClick={() => window.innerWidth < 1024 && setIsOpen(false)}

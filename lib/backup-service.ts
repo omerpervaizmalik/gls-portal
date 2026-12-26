@@ -29,6 +29,9 @@ export const BACKUP_MODULE_ORDER = [
   "FiscalYear",
   "SystemSetting",
   "ActivityLog",
+  "AgentRun",
+  "AgentProposal",
+  "Meeting",
 ] as const;
 
 export const BACKUP_MODULES_MAP: Record<string, any> = {
@@ -53,6 +56,9 @@ export const BACKUP_MODULES_MAP: Record<string, any> = {
   FiscalYear: prisma.fiscalYear,
   SystemSetting: prisma.systemSetting,
   ActivityLog: prisma.activityLog,
+  AgentRun: prisma.agentRun,
+  AgentProposal: prisma.agentProposal,
+  Meeting: prisma.meeting,
 };
 
 export const BACKUP_MODULE_COMPANIONS: Record<string, string[]> = {

@@ -1,0 +1,24 @@
+name: Daily AI Agents Briefing
+
+on:
+  schedule:
+    # Runs every day at 08:00 PKT (03:00 UTC)
+    - cron: "0 3 * * *"
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  run-agents:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger GLS Portal AI Command Center
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "CRON_SECRET repository secret is not set."
+            exit 1
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" \
+            "https://portal.getlegalsolution.com/api/agents/run"

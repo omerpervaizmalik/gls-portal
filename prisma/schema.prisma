@@ -369,3 +369,70 @@ model SystemSetting {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+// ============================================================
+// AI Command Center (Phase 1 & Phase 2 Agents + Meetings)
+// ============================================================
+
+model AgentRun {
+  id              String   @id @default(cuid())
+  agent           String   // CHIEF_OF_STAFF | FINANCE | TAX | TASKS | CLIENTS | SECURITY
+  status          String   @default("RUNNING") // RUNNING | SUCCESS | FAILED
+  trigger         String   @default("MANUAL")  // MANUAL | CRON
+  proposalsFound  Int      @default(0)
+  proposalsCreated Int     @default(0)
+  durationMs      Int?
+  summary         String?
+  error           String?
+  startedAt       DateTime @default(now())
+  completedAt     DateTime?
+}
+
+model AgentProposal {
+  id              String   @id @default(cuid())
+  dedupeKey       String   @unique
+  agent           String   // FINANCE | TAX | TASKS | CLIENTS | SECURITY
+  severity        String   @default("MEDIUM") // CRITICAL | HIGH | MEDIUM | LOW
+  tier            String   @default("TIER_2") // TIER_1 (info) | TIER_2 (approve) | TIER_3 (human-only)
+  category        String   // e.g. OVERDUE_INVOICE, STUCK_FILING, OVERDUE_TASK, BACKUP_STALE
+  title           String
+  summary         String
+  suggestedAction String?
+  draftMessage    String?  // Ready for wa.me click-to-send (or Meta Cloud API in Phase 3)
+  recipientPhone  String?  // Client/staff phone number (normalized digits)
+  recipientName   String?
+  entityType      String?  // Client | Filing | Invoice | Task | Matter | User | Backup | Permission
+  entityId        String?
+  entityUrl       String?  // Portal path for quick review
+  actionType      String?  // Allowlisted Tier 2 action executed on approve
+  actionPayload   Json?
+  status          String   @default("PENDING") // PENDING | EXECUTED | DISMISSED | SNOOZED | FAILED
+  snoozedUntil    DateTime?
+  executionNote   String?
+  approvedById    String?
+  resolvedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status, severity])
+  @@index([agent, status])
+}
+
+model Meeting {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  location    String?
+  meetingUrl  String?
+  scheduledAt DateTime
+  durationMin Int      @default(30)
+  status      String   @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  clientName  String?
+  clientId    String?
+  notes       String?
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([scheduledAt, status])
+}
