@@ -7,7 +7,7 @@ import { useSession, signOut } from 'next-auth/react';
 import {
   LayoutDashboard, Files, Users, History, LogOut,
   ShieldCheck, Wifi, Wallet, Scale, ClipboardList, User, Database,
-  ChevronRight,
+  ChevronRight, Bot,
 } from 'lucide-react';
 
 const mainItems = [
@@ -21,6 +21,7 @@ const mainItems = [
 ];
 
 const adminItems = [
+  { icon: Bot,        label: 'AI Center',   href: '/agents',      grad: '#78350f,#d97706', accent: '#fbbf24' },
   { icon: Wallet,     label: 'Accounts',    href: '/fams',        grad: '#78350f,#b45309', accent: '#f59e0b' },
   { icon: Wifi,       label: 'IRIS System', href: '/iris',        grad: '#164e63,#0e7490', accent: '#22d3ee' },
   { icon: Database,   label: 'Backup',      href: '/admin/backup',grad: '#064e3b,#047857', accent: '#10b981' },
